@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affet Beni 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#ffd6eb,#fff0f7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* KALPLER */
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 6s linear infinite;
+opacity:.6;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-120px);}
+}
+
+/* ZARF */
+.envelope-container{
+text-align:center;
+}
+
+.envelope{
+width:240px;
+height:150px;
+background:#ff9ccf;
+position:relative;
+cursor:pointer;
+border-radius:0 0 12px 12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-top:90px solid #ff6fb1;
+transform-origin:top;
+transition:1s;
+}
+
+.letter-inside{
+position:absolute;
+width:200px;
+height:110px;
+background:white;
+left:20px;
+top:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:45px;
+border-radius:10px;
+transition:1s;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.envelope.open .letter-inside{
+transform:translateY(-140px);
+}
+
+.click{
+margin-top:15px;
+color:#ff4fa3;
+font-weight:bold;
+font-size:22px;
+}
+
+/* ANA SAYFA */
+.container{
+display:none;
+text-align:center;
+width:90%;
+max-width:600px;
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,0.15);
+}
+
+h1{
+font-family:Pacifico;
+color:#ff4fa3;
+font-size:42px;
+}
+
+/* AFFETME BAR */
+.bar-container{
+width:100%;
+background:#ffe1ee;
+border-radius:50px;
+height:25px;
+margin:20px 0;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4fa3,#ff9ad5);
+transition:0.5s;
+}
+
+.letter{
+background:white;
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+line-height:1.7;
+color:#6a4a5e;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:16px;
+margin:5px;
+}
+
+#yes{
+background:#ff4fa3;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4fa3;
+position:absolute;
+}
+
+.result{
+margin-top:15px;
+font-size:22px;
+color:#ff4fa3;
+font-weight:bold;
+}
+
+/* KONFETİ */
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+background:red;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(100vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- KALPLER -->
+<div id="hearts"></div>
+
+<!-- ZARF -->
+<div class="envelope-container" id="envelopeBox">
+<div class="envelope" id="envelope">
+<div class="flap"></div>
+<div class="letter-inside">💌</div>
+</div>
+<div class="click">Zarfı Aç ✨</div>
+</div>
+
+<!-- ANA SAYFA -->
+<div class="container" id="main">
+
+<h1>Affet Beni 💖</h1>
+
+<!-- AFFETME BAR -->
+<div class="bar-container">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="letter">
+Sevgili ...<br><br>
+Seni kırdım biliyorum.<br>
+Ama seni çok seviyorum 💗
+</div>
+
+<h3>Beni affeder misin ESRA ?</h3>
+
+<button id="yes">💗 Affet</button>
+<button id="no">😢 Hayır</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<!-- ROMANTİK MÜZİK -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_3d7b6c5c2a.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* KALPLER */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+const envelope=document.getElementById("envelope");
+const box=document.getElementById("envelopeBox");
+const main=document.getElementById("main");
+const bar=document.getElementById("bar");
+const music=document.getElementById("music");
+
+/* ZARF AÇ */
+envelope.onclick=()=>{
+
+envelope.classList.add("open");
+
+/* müzik başlat */
+music.play();
+
+/* konfeti */
+for(let i=0;i<25;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=["#ff4fa3","#fff","#ffb6d9","#ff69b4"][Math.floor(Math.random()*4)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+
+setTimeout(()=>{
+box.style.display="none";
+main.style.display="block";
+},1200);
+
+};
+
+/* AFFETME BAR */
+let level=0;
+
+function increaseBar(value){
+level+=value;
+if(level>100) level=100;
+bar.style.width=level+"%";
+}
+
+/* EVET */
+document.getElementById("yes").onclick=()=>{
+
+document.getElementById("result").innerText="💖 Beni affettiğin için teşekkür ederim...";
+
+increaseBar(40);
+
+/* büyük konfeti */
+for(let i=0;i<60;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=["#ff4fa3","#fff","#ffb6d9","#ff69b4","#ffd1e8"][Math.floor(Math.random()*5)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+
+music.play();
+
+};
+
+/* HAYIR */
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+no.style.left=Math.random()*300+"px";
+no.style.top=Math.random()*200+"px";
+
+/* bar düşmesin, artsın bile 😭 */
+increaseBar(5);
+
+});
+
+</script>
+
+</body>
+</html>
